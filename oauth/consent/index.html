@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrar · CRM // Central</title>
+<style>
+:root { --borda:#E2E7F1; --texto:#1b2430; --sub:#5b6678; --lima:#9EEA6C; --verde:#244C4E; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; background:#fff; color:var(--texto);
+font:15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+.card { width:min(400px, 92vw); border:1px solid var(--borda); border-radius:16px; padding:28px; }
+h1 { font-size:20px; margin:0 0 4px; } p { color:var(--sub); margin:0 0 18px; }
+label { display:block; font-size:13px; color:var(--sub); margin-bottom:6px; }
+input { width:100%; padding:12px 14px; border:1px solid var(--borda); border-radius:10px; font:inherit; }
+button { width:100%; margin-top:14px; padding:12px; border:0; border-radius:999px; font:600 15px inherit; cursor:pointer;
+background:var(--lima); color:var(--verde); }
+button.sec { background:#fff; border:1px solid var(--borda); color:var(--texto); }
+ul { padding-left:18px; color:var(--sub); margin:0 0 6px; }
+.erro { color:#b42318; font-size:14px; margin-top:12px; } .ok { color:var(--verde); font-size:14px; margin-top:12px; }
+.hidden { display:none; } small { color:var(--sub); }
+</style>
+</head>
+<body>
+<main class="card">
+<div id="carregando"><p>Carregando…</p></div>
+<section id="login" class="hidden">
+<h1>Entrar no CRM // Central</h1>
+<p>Enviamos um link de acesso para o seu e-mail. Sem senha.</p>
+<label for="email">E-mail</label>
+<input id="email" type="email" autocomplete="email" required>
+<button id="enviar">Enviar link de acesso</button>
+<div id="msgLogin"></div>
+</section>
+<section id="consentir" class="hidden">
+<h1>Autorizar acesso</h1>
+<p><strong id="cliente"></strong> quer acessar o CRM // Central com a sua conta <span id="quem"></span>.</p>
+<ul id="escopos"></ul>
+<button id="aprovar">Autorizar</button>
+<button id="negar" class="sec">Recusar</button>
+<div id="msgConsent"></div>
+</section>
+<section id="semPedido" class="hidden">
+<h1>CRM // Central</h1>
+<p>Esta página só é usada para conectar o Claude ao CRM. Você já está conectado como <span id="quem2"></span>.</p>
+<button id="sair" class="sec">Sair</button>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
